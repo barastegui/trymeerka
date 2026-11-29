@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Disclaimer · Meerka</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --indigo: #1E1A4D;
+      --amber: #FFB020;
+      --mint: #7BE0B0;
+      --bg: #F5F4FC;
+      --surface: #fff;
+      --muted: #6B6896;
+      --divider: rgba(30,26,77,0.08);
+      --f-h: 'Sora', sans-serif;
+      --f-b: 'Inter', sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #12102B;
+        --surface: #1C1942;
+        --indigo: #C9C6F2;
+        --muted: #9B98C4;
+        --divider: rgba(201,198,242,0.08);
+        color-scheme: dark;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #12102B;
+      --surface: #1C1942;
+      --indigo: #C9C6F2;
+      --muted: #9B98C4;
+      --divider: rgba(201,198,242,0.08);
+      color-scheme: dark;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--f-b);
+      background: var(--bg);
+      color: var(--indigo);
+      line-height: 1.7;
+    }
+    .lang-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--divider);
+      padding: 10px max(24px, env(safe-area-inset-left, 0px));
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .lang-bar a {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .lang-bar a:hover { color: var(--indigo); }
+    .lang-bar .sep { color: var(--divider); }
+    header {
+      background: var(--indigo);
+      padding: 48px max(24px, env(safe-area-inset-left, 0px));
+    }
+    header a.back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      margin-bottom: 24px;
+    }
+    header a.back:hover { color: #fff; }
+    header h1 {
+      font-family: var(--f-h);
+      font-size: clamp(28px, 5vw, 42px);
+      color: #fff;
+      margin: 0 0 8px;
+      letter-spacing: -0.5px;
+    }
+    header p.updated {
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+      margin: 0;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 56px max(24px, env(safe-area-inset-left, 0px)) 80px;
+    }
+    .notice {
+      background: #FFF8E6;
+      border-left: 4px solid var(--amber);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 40px;
+      font-size: 14px;
+      color: #5A3D00;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .notice { background: #2A2210; color: #F0C060; border-color: var(--amber); }
+    }
+    :root[data-theme="dark"] .notice { background: #2A2210; color: #F0C060; border-color: var(--amber); }
+    h2 {
+      font-family: var(--f-h);
+      font-size: 18px;
+      color: var(--indigo);
+      margin: 40px 0 8px;
+      letter-spacing: -0.2px;
+    }
+    h2:first-of-type { margin-top: 0; }
+    p { margin: 0 0 16px; font-size: 15px; color: var(--muted); }
+    ul { margin: 0 0 16px; padding-left: 20px; }
+    ul li { font-size: 15px; color: var(--muted); margin-bottom: 6px; }
+    .divider { border: none; border-top: 1px solid var(--divider); margin: 48px 0; }
+    .lang-section { display: none; }
+    .lang-section.active { display: block; }
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--divider);
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--indigo); }
+  </style>
+</head>
+<body>
+
+<div class="lang-bar">
+  <a href="#" onclick="setLang('en'); return false;" id="btn-en">English</a>
+  <span class="sep">·</span>
+  <a href="#" onclick="setLang('es'); return false;" id="btn-es">Español</a>
+</div>
+
+<header>
+  <a class="back" href="/">
+    ← Meerka
+  </a>
+  <h1 id="hdr-title">Disclaimer</h1>
+  <p class="updated" id="hdr-date">Last updated: November 2026</p>
+</header>
+
+<main>
+
+  <!-- ENGLISH -->
+  <div class="lang-section active" id="lang-en">
+
+    <div class="notice">
+      Meerka is an informational platform. The content published on this app reflects personal experiences reported by travelers and does not constitute verified facts, legal advice, or guaranteed protection against fraud.
+    </div>
+
+    <h2>1. Nature of the content</h2>
+    <p>The information available on Meerka — including scam reports, tips, price guides, and destination alerts — is provided for general informational purposes only. All reports are submitted by users and represent their personal experiences and opinions. Meerka does not independently verify the accuracy, completeness, or reliability of any user-submitted content.</p>
+
+    <h2>2. No guarantee of protection</h2>
+    <p>Using Meerka does not guarantee that you will avoid scams, fraud, theft, or any other incident during your travels. Travel conditions vary constantly and no platform can ensure complete protection. Meerka is a tool to raise awareness, not a substitute for personal judgment, official advice, or travel insurance.</p>
+
+    <h2>3. User-generated content</h2>
+    <p>Reports, tips, and comments submitted by users reflect their individual experiences and do not represent verified facts or the position of Meerka. Meerka is not responsible for the accuracy or completeness of user-generated content. Any content that proves to be false, misleading, or harmful may be removed at Meerka's discretion.</p>
+    <p>Users are prohibited from:</p>
+    <ul>
+      <li>Identifying specific individuals (names, photographs, personal data) in scam reports.</li>
+      <li>Making unverified accusations against specific businesses, services, or individuals.</li>
+      <li>Submitting content that is discriminatory, offensive, or violates the rights of others.</li>
+      <li>Uploading content protected by third-party intellectual property rights without authorisation.</li>
+    </ul>
+
+    <h2>4. No defamation or reputational damage</h2>
+    <p>Meerka's purpose is to describe patterns of fraudulent behaviour commonly reported by travelers, not to accuse specific individuals or businesses. Any report that includes personal identifications or direct accusations against identifiable persons or entities may be removed and the submitting user may be held personally responsible under applicable law.</p>
+
+    <h2>5. Limitation of liability</h2>
+    <p>To the fullest extent permitted by law, Meerka, its developers, and its collaborators shall not be liable for:</p>
+    <ul>
+      <li>Any loss, damage, or harm suffered as a result of relying on content published on this platform.</li>
+      <li>Any incident, scam, theft, or fraud experienced during travel, regardless of whether the destination was covered by Meerka.</li>
+      <li>Any inaccuracy, omission, or outdated information in the content published on the platform.</li>
+      <li>Any claims arising from user-generated content submitted by third parties.</li>
+    </ul>
+
+    <h2>6. Intellectual property</h2>
+    <p>Users who submit content to Meerka represent that they own the rights to that content or have obtained the necessary permissions to share it. Meerka is not responsible for content that infringes third-party intellectual property rights. Reports of copyright infringement can be submitted via our legal contact channel.</p>
+
+    <h2>7. Content moderation and removal</h2>
+    <p>Meerka reserves the right to review, edit, or remove any content that violates these guidelines or applicable law, including content that identifies individuals, makes unverified accusations, or could cause reputational harm. If you believe that content published on Meerka is false, defamatory, or infringes your rights, please contact us at <strong>legal@trymeerka.com</strong>.</p>
+
+    <h2>8. Changes to this disclaimer</h2>
+    <p>Meerka may update this disclaimer at any time. Continued use of the platform after any changes constitutes acceptance of the updated disclaimer.</p>
+
+  </div>
+
+  <!-- ESPAÑOL -->
+  <div class="lang-section" id="lang-es">
+
+    <div class="notice">
+      Meerka es una plataforma informativa. El contenido publicado en esta aplicación refleja experiencias personales reportadas por viajeros y no constituye hechos verificados, asesoramiento legal ni protección garantizada frente a estafas.
+    </div>
+
+    <h2>1. Naturaleza del contenido</h2>
+    <p>La información disponible en Meerka — incluyendo reportes de estafas, consejos, guías de precios y alertas de destinos — se proporciona únicamente con fines informativos generales. Todos los reportes son enviados por usuarios y representan sus experiencias y opiniones personales. Meerka no verifica de forma independiente la exactitud, integridad o fiabilidad de ningún contenido generado por usuarios.</p>
+
+    <h2>2. Sin garantía de protección</h2>
+    <p>El uso de Meerka no garantiza que vayas a evitar estafas, fraudes, robos u otros incidentes durante tus viajes. Las condiciones de viaje varían constantemente y ninguna plataforma puede asegurar una protección completa. Meerka es una herramienta para aumentar la conciencia, no un sustituto del juicio personal, el asesoramiento oficial ni el seguro de viaje.</p>
+
+    <h2>3. Contenido generado por usuarios</h2>
+    <p>Los reportes, consejos y comentarios enviados por usuarios reflejan sus experiencias individuales y no representan hechos verificados ni la posición de Meerka. Meerka no se responsabiliza de la exactitud o integridad del contenido generado por usuarios. Cualquier contenido que resulte ser falso, engañoso o perjudicial podrá ser eliminado a discreción de Meerka.</p>
+    <p>Los usuarios tienen prohibido:</p>
+    <ul>
+      <li>Identificar a personas físicas concretas (nombres, fotografías, datos personales) en sus reportes.</li>
+      <li>Realizar acusaciones no verificadas contra negocios, servicios o individuos concretos.</li>
+      <li>Enviar contenido discriminatorio, ofensivo o que vulnere derechos de terceros.</li>
+      <li>Subir contenido protegido por derechos de propiedad intelectual de terceros sin autorización.</li>
+    </ul>
+
+    <h2>4. Sin difamación ni daño reputacional</h2>
+    <p>El propósito de Meerka es describir patrones de comportamiento fraudulento comúnmente reportados por viajeros, no acusar a personas o negocios concretos. Cualquier reporte que incluya identificaciones personales o acusaciones directas contra personas o entidades identificables podrá ser eliminado y el usuario que lo haya enviado podrá ser considerado personalmente responsable conforme a la legislación aplicable.</p>
+
+    <h2>5. Limitación de responsabilidad</h2>
+    <p>En la máxima medida permitida por la ley, Meerka, sus desarrolladores y colaboradores no serán responsables de:</p>
+    <ul>
+      <li>Cualquier pérdida, daño o perjuicio sufrido como consecuencia de confiar en el contenido publicado en esta plataforma.</li>
+      <li>Cualquier incidente, estafa, robo o fraude sufrido durante un viaje, independientemente de si el destino estaba cubierto por Meerka.</li>
+      <li>Cualquier inexactitud, omisión o información desactualizada en el contenido publicado en la plataforma.</li>
+      <li>Cualquier reclamación derivada de contenido generado por usuarios y enviado por terceros.</li>
+    </ul>
+
+    <h2>6. Propiedad intelectual</h2>
+    <p>Los usuarios que envíen contenido a Meerka declaran ser titulares de los derechos sobre dicho contenido o haber obtenido los permisos necesarios para compartirlo. Meerka no se responsabiliza del contenido que infrinja derechos de propiedad intelectual de terceros. Las notificaciones de infracción de derechos de autor pueden enviarse a través de nuestro canal de contacto legal.</p>
+
+    <h2>7. Moderación y retirada de contenido</h2>
+    <p>Meerka se reserva el derecho de revisar, editar o eliminar cualquier contenido que infrinja estas directrices o la legislación aplicable, incluyendo contenido que identifique a personas, realice acusaciones no verificadas o pueda causar daño reputacional. Si consideras que algún contenido publicado en Meerka es falso, difamatorio o vulnera tus derechos, contáctanos en <strong>legal@trymeerka.com</strong>.</p>
+
+    <h2>8. Modificaciones de este aviso</h2>
+    <p>Meerka podrá actualizar este aviso en cualquier momento. El uso continuado de la plataforma tras cualquier modificación implica la aceptación del aviso actualizado.</p>
+
+  </div>
+
+</main>
+
+<footer>
+  <a href="/">Meerka</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/disclaimer.html">Disclaimer</a>
+  <br>© 2026 Meerka · trymeerka.com
+</footer>
+
+<script>
+  function setLang(lang) {
+    document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+    document.getElementById('lang-es').classList.toggle('active', lang === 'es');
+    document.getElementById('hdr-title').textContent = lang === 'es' ? 'Descargo de Responsabilidad' : 'Disclaimer';
+    document.getElementById('hdr-date').textContent = lang === 'es' ? 'Última actualización: noviembre de 2026' : 'Last updated: November 2026';
+    localStorage.setItem('meerka-lang', lang);
+  }
+  try {
+    const saved = localStorage.getItem('meerka-lang');
+    if (saved === 'es') setLang('es');
+  } catch(_) {}
+</script>
+
+</body>
+</html>
