@@ -1,4 +1,4 @@
-﻿<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Meerka</title>
+﻿<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Meerka: travel scam alerts for backpackers</title>
 <meta name="description" content="Meerka alerts you to the most common travel scams at every destination, tells you exactly what to say to avoid them, and helps you share what you learned.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://trymeerka.com/">
@@ -168,6 +168,11 @@
     set('.s3-desc', 's3Desc');
     set('.say-eyebrow', 'sayEyebrow');
     set('.postcards-stat', 'postCardsStat');
+    const bkk = document.querySelector('.bangkok-link');
+    if (bkk) {
+      bkk.href = lang === 'es' ? '/es/bangkok' : '/bangkok';
+      bkk.textContent = lang === 'es' ? 'Estafas comunes en Bangkok y cómo evitarlas →' : 'Common scams in Bangkok and how to avoid them →';
+    }
     set('.say-quote', 'sayQuote');
     set('.say-context', 'sayContext');
     set('.cta-title', 'ctaTitle');
@@ -197,7 +202,7 @@
       btn.textContent = t.langBtn;
       btn.setAttribute('aria-label', t.langLabel);
     });
-    document.querySelectorAll('.btn-appstore-sup').forEach(el => el.textContent = t.heroCta);
+    document.querySelectorAll('.btn-appstore-sup:not(.btn-gplay-sup)').forEach(el => el.textContent = t.heroCta);
     document.querySelectorAll('.btn-appstore-label').forEach(el => el.textContent = t.heroStore);
   }
 
@@ -969,6 +974,16 @@ body {
   .feature-title { color: #fff; }
   .feature-body  { color: rgba(201,198,242,0.75); }
 }
+
+/* ── Footer links + botones en móvil ── */
+.footer-link, .footer-sep { color: var(--on-ind-m); font-size: 13px; }
+@media (max-width: 440px) {
+  .hero-cta-row .store-stack { width: 100%; }
+  .hero-cta-row .store-btns, .hero-cta-row .store-labels { gap: 8px; }
+  .hero-cta-row .btn-appstore { padding-inline: 8px; gap: 6px; justify-content: center; }
+  .hero-cta-row .btn-appstore-label, .hero-cta-row .btn-gplay-label { font-size: 15px; }
+  .hero-cta-row .store-labels .hero-note { font-size: 10px !important; justify-content: center; min-width: 0; }
+}
 </style>
 </head>
 <body>
@@ -1137,7 +1152,8 @@ body {
 <!-- POSTCARDS STRIP -->
 <section class="postcards-section">
   <div class="postcards-label-row">
-    <p class="section-eyebrow postcards-stat" style="margin:0;">35 destinations. Hundreds of scams mapped.</p>
+    <p class="section-eyebrow postcards-stat" style="margin:0;">38 destinations. Hundreds of scams mapped.</p>
+    <p style="margin:10px 0 0;"><a class="bangkok-link" href="/bangkok" style="color:var(--ink);font-weight:600;">Common scams in Bangkok and how to avoid them →</a></p>
   </div>
   <div class="postcards-track-wrap">
     <div class="postcards-track">
